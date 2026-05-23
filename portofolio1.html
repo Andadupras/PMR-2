@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMR WIRA | SRMA 24 Kediri</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fef9f0;
+            color: #2d2a24;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #8b1e1e;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #ffd966;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            font-weight: 300;
+            font-size: 0.9rem;
+            color: #ffd966;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffd966;
+            border-bottom: 2px solid #ffd966;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #b02a2a, #6b0f0f);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 1rem auto;
+        }
+
+        .btn {
+            background-color: #ffd966;
+            color: #6b0f0f;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #ffcd38;
+            transform: scale(1.02);
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            color: #8b1e1e;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ffb347;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* About + Vision */
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .about-card, .visi-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            padding: 2rem;
+            flex: 1;
+            min-width: 250px;
+            transition: 0.3s;
+            border-left: 6px solid #8b1e1e;
+        }
+
+        .about-card i, .visi-card i {
+            font-size: 2rem;
+            color: #8b1e1e;
+            margin-bottom: 1rem;
+        }
+
+        /* Struktur */
+        .struktur-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .struktur-card {
+            background: white;
+            border-radius: 20px;
+            text-align: center;
+            padding: 1.5rem;
+            width: 200px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+        }
+
+        .struktur-card i {
+            font-size: 3rem;
+            background: #fce4d6;
+            padding: 20px;
+            border-radius: 50%;
+            color: #8b1e1e;
+        }
+
+        .struktur-card h4 {
+            margin: 1rem 0 0.3rem;
+        }
+
+        /* Kegiatan */
+        .kegiatan-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .kegiatan-item {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            width: 260px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+
+        .kegiatan-item:hover {
+            transform: translateY(-8px);
+        }
+
+        .kegiatan-item i {
+            font-size: 2.5rem;
+            background: #8b1e1e20;
+            padding: 15px;
+            border-radius: 50%;
+            color: #8b1e1e;
+        }
+
+        /* Galeri */
+        .galeri {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .galeri-img {
+            background: #e7d8c5;
+            width: 260px;
+            height: 200px;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #6b0f0f;
+            font-weight: 500;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+        }
+
+        .galeri-img i {
+            font-size: 3.5rem;
+            color: #8b1e1e;
+        }
+
+        /* Form Pendaftaran */
+        .form-container {
+            background: white;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2rem;
+            border-radius: 28px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 30px;
+            border: 1px solid #ddd;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #8b1e1e;
+            box-shadow: 0 0 0 2px #ffb34760;
+        }
+
+        button[type="submit"] {
+            background: #8b1e1e;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background: #6b0f0f;
+        }
+
+        /* Social Media Sidebar */
+        .social-sidebar {
+            position: fixed;
+            right: 20px;
+            bottom: 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+
+        .social-sidebar a {
+            background: #8b1e1e;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            text-decoration: none;
+        }
+
+        .social-sidebar a:hover {
+            transform: scale(1.1);
+            background: #ffd966;
+            color: #8b1e1e;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d2a24;
+            color: #ccc;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .footer-social a {
+            color: white;
+            margin: 0 15px;
+            font-size: 1.8rem;
+            transition: 0.2s;
+            display: inline-block;
+        }
+
+        .footer-social a:hover {
+            color: #ffd966;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            .social-sidebar {
+                bottom: 20px;
+                right: 10px;
+            }
+            .social-sidebar a {
+                width: 40px;
+                height: 40px;
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-hand-holding-heart"></i>
+        <h1>PMR WIRA <span>SRMA 24 KEDIRI</span></h1>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#home" class="active">Beranda</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#struktur">Struktur</a></li>
+        <li><a href="#kegiatan">Kegiatan</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#daftar">Daftar</a></li>
+    </ul>
+</nav>
+
+<!-- Floating Social Media -->
+<div class="social-sidebar">
+    <a href="https://www.instagram.com/pmr_srma24kediri" target="_blank" title="Instagram PMR">
+        <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://www.tiktok.com/@pmrwira_srma24" target="_blank" title="TikTok PMR">
+        <i class="fab fa-tiktok"></i>
+    </a>
+</div>
+
+<!-- Hero / Home -->
+<section id="home" class="hero">
+    <h2>🌿 PMR WIRA SRMA 24 KEDIRI</h2>
+    <p>“Berkarya, Berbakti, dan Berjiwa Kemanusiaan”</p>
+    <p>Wadah pengembangan kepalangmerahan bagi remaja tangguh di sekolah unggulan kota Kediri.</p>
+    <a href="#daftar" class="btn">✨ Gabung Sekarang ✨</a>
+</section>
+
+<!-- Tentang & Visi Misi -->
+<section id="tentang">
+    <h3 class="section-title">Tentang PMR WIRA</h3>
+    <div class="about-container">
+        <div class="about-card">
+            <i class="fas fa-flag-checkered"></i>
+            <h3>Apa itu PMR WIRA?</h3>
+            <p>Palang Merah Remaja (PMR) WIRA adalah jenjang untuk usia 15-17 tahun (setara SMA). Di SRMA 24 Kediri, PMR WIRA aktif melatih jiwa kepemimpinan, pertolongan pertama, dan aksi sosial kemanusiaan.</p>
+        </div>
+        <div class="visi-card">
+            <i class="fas fa-eye"></i>
+            <h3>Visi</h3>
+            <p>Menjadi organisasi kepalangmerahan yang unggul, berkarakter, dan inspiratif di SRMA 24 Kediri.</p>
+            <br>
+            <h3><i class="fas fa-bullseye"></i> Misi</h3>
+            <p>✅ Meningkatkan keterampilan PP & Siaga Bencana<br>✅ Menggalang donor darah dan sosial sehat<br>✅ Membentuk remaja peduli sesama</p>
+        </div>
+    </div>
+</section>
+
+<!-- Struktur Organisasi -->
+<section id="struktur">
+    <h3 class="section-title">Struktur Pengurus</h3>
+    <div class="struktur-grid">
+        <div class="struktur-card">
+            <i class="fas fa-user-tie"></i>
+            <h4>Pembina</h4>
+            <p>KAK Septi</p>
+        </div>
+         <div class="struktur-card">
+            <i class="fas fa-user-tie"></i>
+            <h4>Pembina</h4>
+            <p>bu ima</p>
+        </div>
+        <div class="struktur-card">
+            <i class="fas fa-user-graduate"></i>
+            <h4>ketua</h4>
+            <p>Amanda</p>
+        </div>
+        <div class="struktur-card">
+            <i class="fas fa-hands-helping"></i>
+            <h4>Wakil ketua</h4>
+            <p>Andika dafa</p>
+        </div>
+        <div class="struktur-card">
+            <i class="fas fa-calendar-alt"></i>
+            <h4>Sekretaris 1</h4>
+            <p>Gagah aprilia</p>
+        </div>
+        <div class="struktur-card">
+            <i class="fas fa-calendar-alt"></i>
+            <h4>Sekretaris 2</h4>
+            <p>Wiwin novita</p>
+        </div>
+        <div class="struktur-card">
+            <i class="fas fa-chart-line"></i>
+            <h4>Bendahara 1</h4>
+            <p>Dewi nur R.</p>
+        </div>
+         <div class="struktur-card">
+            <i class="fas fa-chart-line"></i>
+            <h4>Bendahara 2</h4>
+            <p>Qodar putra</p>
+        </div>
+        
+    </div>
+</section>
+
+<!-- Kegiatan Unggulan -->
+<section id="kegiatan">
+    <h3 class="section-title">Kegiatan Unggulan</h3>
+    <div class="kegiatan-grid">
+        <div class="kegiatan-item">
+            <i class="fas fa-band-aid"></i>
+            <h4>Pelatihan PP (P3K)</h4>
+            <p>Teknik membalut, evakuasi, & penanganan gawat darurat.</p>
+        </div>
+        <div class="kegiatan-item">
+            <i class="fas fa-tsunami"></i>
+            <h4>Siaga Bencana</h4>
+            <p>Simulasi gempa & kebakaran, tanggap darurat sekolah.</p>
+        </div>
+        <div class="kegiatan-item">
+            <i class="fas fa-tint"></i>
+            <h4>Donor Darah</h4>
+            <p>Kerjasama dengan PMI Kota Kediri (aksi sosial rutin).</p>
+        </div>
+        <div class="kegiatan-item">
+            <i class="fas fa-users"></i>
+            <h4>Jumbara</h4>
+            <p>Lomba PMR tingkat Jawa Timur, meraih prestasi.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Galeri Foto (Simbolik) -->
+<section id="galeri">
+    <h3 class="section-title">Galeri Kegiatan</h3>
+    <div class="galeri">
+        <div class="galeri-img">
+            <i class="fas fa-hand-holding-medical"></i>
+            <span>Latihan PP di Aula</span>
+        </div>
+        <div class="galeri-img">
+            <i class="fas fa-school"></i>
+            <span>Simulasi Tanggap Darurat</span>
+        </div>
+        <div class="galeri-img">
+            <i class="fas fa-heartbeat"></i>
+            <span>Aksi Donor Darah</span>
+        </div>
+        <div class="galeri-img">
+            <i class="fas fa-trophy"></i>
+            <span>Jumbara</span>
+        </div>
+        <div class="galeri-img">
+            <i class="fas fa-hiking"></i>
+            <span>Perkemahan Bhakti</span>
+        </div>
+    </div>
+    <p style="text-align: center; margin-top: 20px; font-style: italic;">✨ Dokumentasi lengkap ada di sekretariat PMR ✨</p>
+</section>
+
+<!-- Form Pendaftaran Anggota Baru (Kirim ke Email) -->
+<section id="daftar">
+    <h3 class="section-title">Pendaftaran Anggota Baru</h3>
+    <div class="form-container">
+        <form id="formPendaftaran" action="https://formsubmit.co/andikadafa780@gmail.com" method="POST">
+            <!-- Konfigurasi FormSubmit -->
+            <input type="hidden" name="_subject" value="📋 Pendaftaran Anggota Baru PMR WIRA SMAN 24 Kediri">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://pmrwira-sman24kediri.vercel.app/terima-kasih">
+            <input type="hidden" name="_autoresponse" value="Halo, terima kasih telah mendaftar di PMR WIRA SMAN 24 Kediri! Kami akan menghubungimu maksimal 3x24 jam. Salam kemanusiaan ❤️">
+            
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" name="Nama Lengkap" placeholder="contoh: Ahmad Kurniawan" required>
+            </div>
+            <div class="form-group">
+                <label>Kelas</label>
+                <select name="Kelas" required>
+                    <option value="">Pilih Kelas</option>
+                    <option>X-1</option><option>X-2</option><option>X-3</option>
+                    <option>XI-1</option><option>XI-2</option><option>XI-3</option>
+                    <option>XII-1</option><option>XII-2</option><option>XII-3</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Nomor WhatsApp</label>
+                <input type="tel" name="Nomor WhatsApp" placeholder="08xx-xxxx-xxxx" required>
+            </div>
+            <div class="form-group">
+                <label>Email (opsional)</label>
+                <input type="email" name="Email" placeholder="kamu@example.com">
+            </div>
+            <div class="form-group">
+                <label>Alasan bergabung dengan PMR WIRA</label>
+                <textarea rows="3" name="Alasan Bergabung" placeholder="Saya ingin belajar pertolongan pertama dan menjadi relawan..." required></textarea>
+            </div>
+            <button type="submit"><i class="fas fa-paper-plane"></i> Kirim Pendaftaran</button>
+        </form>
+        <p style="margin-top: 1rem; text-align: center; font-size: 0.9rem; color: #6b0f0f;">
+            <i class="fas fa-envelope"></i> Data akan dikirim langsung ke andikadafa780@gmail.com
+        </p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-social">
+        <a href="https://www.instagram.com/pmr_SRMA24kediri" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@pmrwira_SRMA24" target="_blank"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.youtube.com/@pmrwira_SRMA24" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p style="margin-top: 1rem;">📍 SRMA 24 Kediri  | 📞 +62 823-3703-7763</p>
+    <p>&copy; 2025 PMR WIRA SRMA 24 Kediri | Berbagi untuk Kemanusiaan ❤️</p>
+</footer>
+
+<script>
+    // Smooth scroll untuk navigasi
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            if(targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
+            // Update active class
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Tampilkan notifikasi saat form berhasil dikirim
+    const form = document.getElementById('formPendaftaran');
+    if(form) {
+        form.addEventListener('submit', function(e) {
+            // FormSubmit akan menangani pengiriman, kita hanya tampilkan notifikasi opsional
+            setTimeout(() => {
+                alert("✅ Pendaftaran terkirim! Data akan masuk ke email andikadafa780@gmail.com. Terima kasih sudah mendaftar di PMR WIRA SMAN 24 Kediri ❤️");
+            }, 100);
+        });
+    }
+</script>
+</body>
+</html>
